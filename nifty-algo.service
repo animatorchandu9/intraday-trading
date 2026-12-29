@@ -1,0 +1,17 @@
+[Unit]
+Description=Nifty Options 4-Layer Intraday Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/nifty-algo
+EnvironmentFile=-/opt/nifty-algo/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/nifty-algo/.venv/bin/python /opt/nifty-algo/main.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
